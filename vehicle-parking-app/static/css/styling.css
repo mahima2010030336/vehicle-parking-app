@@ -1,0 +1,103 @@
+body {
+  font-family:Arial, Helvetica, sans-serif;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  font-size: 1.5rem;
+  background-image: url('/static/images/bggg.jpg');
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-attachment: fixed;
+
+  }
+  html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+  
+  main {
+    flex: 1;
+    padding: 2rem;
+  }
+  .nav-link {
+    font-size: 1.3rem;
+    font-weight: 500;
+  }
+  p {
+    font-size: 1.2rem;
+  }
+  
+  .block {
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .card-header.text-black {
+    background-color: #e3f2fd;
+    color: #0d6efd;
+    font-weight: bold;
+    font-size: 1.2rem;
+  }
+  
+  footer {
+    font-size: 1.0rem;
+    background: #212529;
+    color: #fff;
+    text-align: center;
+    padding: 1rem;
+  }
+  li {
+    font-size: 1.3rem;
+  }
+
+  .btn{
+    font-size: 1.1rem;
+  }
+  span {
+    font-size: 1.4rem;
+  }
+  
+  .chart img {
+    max-width: 600px;
+    width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+  .chart-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+  
+  .chart {
+    flex: 1 1 45%;
+    background: #fff;
+    padding: 1rem;
+    box-shadow: 0 0 10px rgba(0,0,0,0.05);
+    max-width: 48%;
+  }
+  .card:hover {
+    background-color: darkblue !important;
+  }
+  
+  .blur-bg {
+    backdrop-filter: blur(7px);
+    background: #FFFFFF1A  !important;
+    border-radius: 4px;
+    display: inline-block;
+    color: white;
+  }
+  
+  .inc_width {
+    width: 100%;
+    }
+
+    .modal-dark {
+      backdrop-filter: blur(7px);
+      background: #FFFFFF1A !important;
+      border-radius: 8px;
+      color: white;
+    }

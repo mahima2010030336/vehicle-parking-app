@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Manage Parking</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styling.css') }}">
+</head>
+<body>
+
+  <!--Header section-->
+<nav class="navbar navbar-dark bg-dark navbar-expand-lg">
+  <div class="container-fluid">
+    <a class="navbar-brand d-flex align-items-center" href="/">
+      <img src="/static/images/logo.png" alt="Logo" width="70" height="70" class="me-2"> 
+      <span>PARKEASE</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link" href="/manage_users">Users</a></li>
+        <li class="nav-item"><a class="nav-link" href="/summary">Summary</a></li>
+        <li class="nav-item"><a class="nav-link active">Parking</a></li>
+        <li class="nav-item"><a class="nav-link" href="/admin_dashboard">Dashboard</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('logout') }}">Logout</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Main Content -->
+<main class="container text-white">
+    <div class="card text-center blur-bg text-white inc_width ">
+      <div class="card-body">
+    <h1 class="mb-3">Welcome, Admin!</h1>
+    <p>Add and manage your parking lots below.</p>
+      </div>
+    </div>
+  </div>
+
+<!--Live data-->
+  <div class="row mb-4 mt-4">
+    <div class="col-md-4">
+      <div class="card text-white bg-primary">
+        <div class="card-body">
+          <h5 class="card-title">Total Parking Lots</h5>
+          <p class="card-text fs-4">{{ parking_info | length }}</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card text-white bg-success">
+        <div class="card-body">
+          <h5 class="card-title">Total Spots</h5>
+          <p class="card-text fs-4">{{ total_ps }}</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card text-white bg-danger">
+        <div class="card-body">
+          <h5 class="card-title">Occupied Spots</h5>
+          <p class="card-text fs-4">{{ occupied_ps }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<!--Add new lot-->
+  <h2 class="mb-4">Add New Parking Lot</h2>
+
+  {% with msgs = get_flashed_messages(with_categories=true) %}
+    {% if msgs %}
+      {% for cg, msg in msgs %}
+        <div class="alert alert-{{ cg }} alert-dismissible fade show">
+          {{ msg }}
+          <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <form method="POST" class="row g-2 mb-5">
+    <div class="col-md-3">
+      <input type="text" name="name" class="form-control" placeholder="Name">
+    </div>
+    <div class="col-md-3">
+      <input type="text" name="address" class="form-control" placeholder="Address">
+    </div>
+    <div class="col-md-2">
+      <input type="text" name="pin_code" class="form-control" placeholder="Pincode">
+    </div>
+    <div class="col-md-2">
+      <input type="text" name="price" class="form-control" placeholder="Price">
+    </div>
+    <div class="col-md-1">
+      <input type="text" name="number_of_spots" class="form-control" placeholder="Spots">
+    </div>
+    <div class="col-md-1">
+      <button type="submit" class="btn btn-success w-100">Add</button>
+    </div>
+  </form>
+  
+
+  <!--View existing lots-->
+  <h2 class="mb-3">Existing Parking Lots</h2>
+  <div class="table-responsive mb-5">
+    <table class="table table-bordered align-middle">
+      <thead class="table-dark">
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Address</th>
+          <th>PIN</th>
+          <th>Spots</th>
+          <th>Occupied</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for pl in parking_info %}
+        <tr>
+          <td>{{ pl.parking_id }}</td>
+          <td>{{ pl.location_name }}</td>
+          <td>{{ pl.parking_address }}</td>
+          <td>{{ pl.pin_code }}</td>
+          <td>{{ pl.parking_spots | length }}</td>
+          <td>
+            <div class="d-flex flex-wrap gap-2">
+              {% for ps in pl.parking_spots | sort(attribute='parkingspot_spot_number') %}
+                {% set lb = ps.parkingspot_bookings | selectattr('status', 'equalto', 'O') | first %}
+                <div class="text-center border rounded p-2" style="min-width: 60px;">
+                  <div>
+                    <strong>
+                      {{ ps.parkingspot_spot_number or loop.index }}
+                    </strong>
+                  </div>
+                  <div class="text-muted" style="font-size: 0.8rem;">
+                    {% if lb %}
+                      {{ lb.booking_user.users_name }}<br>
+                      {{ lb.vehicle_number }}
+                    {% else %}
+                      -
+                    {% endif %}
+                  </div>
+                </div>
+              {% endfor %}
+            </div>
+          </td>
+          
+          <td>
+            {% set pl_occupied = pl.parking_spots | selectattr('parkingspot_status', 'equalto', 'O') | list | length > 0 %}
+            {% if not pl_occupied %}
+              <a href="{{ url_for('delete_parking', parking_id=pl.parking_id) }}" class="btn btn-danger btn-sm"
+                 onclick="return confirm('Delete this lot?');">Delete</a>
+            {% endif %}
+            <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#editModal{{ pl.parking_id }}">Edit</button>
+          </td>
+          
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <!--Edit parking lot data-->
+  {% for pl in parking_info %}
+  <div class="modal fade" id="editModal{{ pl.parking_id }}" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <form method="POST" action="{{ url_for('edit_parking_lot', parking_id=pl.parking_id) }}">
+        <div class="modal-content modal-dark">
+          <div class="modal-header">
+            <h5 class="modal-title">Edit Lot #{{ pl.parking_id }}</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+
+          <div class="modal-body row g-3">
+            {% set pl_occupied = pl.parking_spots | selectattr('parkingspot_status', 'equalto', 'O') | list | length > 0 %}
+
+            {% if not pl_occupied %}
+              <div class="col"><input type="text" name="name" class="form-control" value="{{ pl.location_name }}" required></div>
+              <div class="col"><input type="text" name="address" class="form-control" value="{{ pl.parking_address }}" required></div>
+              <div class="col"><input type="text" name="pin_code" class="form-control" value="{{ pl.pin_code }}" required></div>
+              <div class="col"><input type="number" name="price" class="form-control" value="{{ pl.parking_price }}" required></div>
+            {% else %}
+              <div class="col"><input type="text" name="name" class="form-control" value="{{ pl.location_name }}" readonly></div>
+              <div class="col"><input type="text" name="address" class="form-control" value="{{ pl.parking_address }}" readonly></div>
+              <div class="col"><input type="text" name="pin_code" class="form-control" value="{{ pl.pin_code }}" readonly></div>
+              <div class="col"><input type="number" name="price" class="form-control" value="{{ pl.parking_price }}" readonly></div>
+            {% endif %}
+
+            <div class="col"><input type="number" name="add_spots" class="form-control" placeholder="Add Spots"></div>
+
+            <div class="col-12">
+              <label class="form-label mt-2">Manage Spots:</label>
+              <ul class="list-group">
+                {% for ps in pl.parking_spots | sort(attribute='parkingspot_spot_number') %}
+                {% set lb = ps.parkingspot_bookings | selectattr('status', 'equalto', 'O') | first %}
+                  <li class="list-group-item d-flex justify-content-between">
+                    Spot 
+                    {{ ps.parkingspot_spot_number or loop.index }}
+                    {% if lb %}
+                      <span class="badge bg-secondary">Occupied by 
+                        {{ lb.booking_user.fullname }}
+                         ({{ lb.vehicle_number }})
+                        </span>
+                    {% else %}
+                      <input class="form-check-input" type="checkbox" name="delete_spots" value="{{ ps.parkingspot_id }}">
+                    {% endif %}
+                  </li>
+                {% endfor %}
+              </ul>
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <button type="submit" class="btn btn-outline-secondary text-white " name="delete_spots_btn" value="1">Delete Selected Spots</button>
+            <button type="submit" class="btn btn-outline-secondary text-white">Save</button>
+            <button type="button" class="btn btn-outline-secondary text-white" data-bs-dismiss="modal">Cancel</button>
+          </div>
+
+        </div>
+      </form>
+    </div>
+  </div>
+{% endfor %}
+
+</main>
+
+<!-- Footer section -->
+<footer class="text-center py-3 mt-auto">
+  <div class="container">
+    &copy; 2025 ParkEase
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

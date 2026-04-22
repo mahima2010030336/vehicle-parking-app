@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Edit Profile | ParkEase</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styling.css') }}">
+</head>
+
+<!--Header section-->
+<body>
+<nav class="navbar navbar-dark bg-dark">
+  <div class="container-fluid">
+    <a class="navbar-brand align-items-center" href="/">
+      <img src="/static/images/logo.png" width="70" height="70">
+      <span>PARKEASE</span>
+    </a>
+    <div>
+      <a class="nav-link active" href="/user_dashboard">user_dashboard</a>
+      <a class="nav-link active" href="/logout">Logout</a>
+    </div>
+    <span>PARKEASE</span>
+  </div>
+</nav>
+
+<!-- Main Content starts here-->
+<main class="text-white">
+  <div class="block">
+    <h4 class="text-center mb-4">Edit Profile</h4>
+
+    {% with msgs = get_flashed_messages(with_categories=true) %}
+      {% if msgs %}
+        {% for cg, msg in msgs %}
+          <div class="alert alert-{{ 'success' if cg == 'info' else 'warning' }}">
+            {{ msg }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST">
+      <div class="mb-3">
+        <label for="full_name" class="form-label fw-bold">Full Name</label>
+        <input type="text" class="form-control" id="full_name" name="full_name" value="{{ user_info.full_name }}" required>
+      </div>
+      <div class="mb-3">
+        <label for="user_address" class="form-label fw-bold">Address</label>
+        <input type="text" class="form-control" id="user_address" name="user_address" value="{{ user_info.user_address }}" required>
+      </div>
+      <div class="mb-3">
+        <label for="pin_code" class="form-label fw-bold"> Pincode</label>
+        <input type="text" class="form-control" id="pin_code" name="pin_code" value="{{ user_info.pin_code }}" required>
+      </div>
+      <div class="d-flex justify-content-between mt-4">
+        <button type="submit" class="btn btn-primary">Save Changes</button>
+        <a href="/user_dashboard" class="btn btn-secondary">Cancel</a>
+      </div>
+    </form>
+  </div>
+</main>
+
+<!-- Footer section -->
+<footer class="text-center mt-auto">
+  <div class="container">
+    &copy; 2025 ParkEase
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

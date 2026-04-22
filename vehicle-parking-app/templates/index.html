@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+   <link rel="stylesheet" href="{{ url_for('static', filename='css/styling.css') }}">
+
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+   <title>Vehicle Parking</title>
+</head>  
+
+<body class="d-flex flex-column min-vh-100">
+    <!--Header section-->
+    <nav class="navbar navbar-dark bg-dark navbar-expand-lg">
+      <div class="container-fluid">
+        <a class="navbar-brand align-items-center" href="/">
+          <img src="/static/images/logo.png" width="70" height="70">
+          <span>PARKEASE</span>
+        </a>
+
+        <div class="justify-content-end" id="navbarNav">
+          <ul class="navbar-nav">
+            {% if user %}
+              <li class="nav-item">
+                {% if user.users_name == 'admin' %}
+                  <a class="nav-link active" href="/admin_dashboard">Dashboard</a>
+                {% else %}
+                  <a class="nav-link active" href="/user_dashboard">Dashboard</a>
+                {% endif %}
+              </li>
+              <li class="nav-item">
+                <a class="nav-link active" href="/logout">Logout</a>
+              </li>
+            {% else %}
+              <li class="nav-item">
+                <a class="nav-link active" href="/login">Login</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link active" href="/signup">Sign Up</a>
+              </li>
+            {% endif %}
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main content starts here -->
+    <main class="flex-fill text-white">
+      <div class="card blur-bg inc_width text-center">
+        <div class="card-body">
+        <h1 class="section-heading">Flexible parking - Zero Stress.</h1>
+        <br>
+        <p>Book your spot even before you leave home.</p>
+        </div>
+      </div>
+
+      <section class="py-5 mb-5">
+        <h2 class="text-center section-heading">What You Can Do</h2>
+        <div class="row text-center mx-2">
+          <div class="col">
+            <div class="card blur-bg inc_width">
+              <div class="card-body">
+                <i class="fa-solid fa-car-side fa-2x"></i>
+                <h3>Real-Time Updates</h3>
+                <p>Admins can see which spaces are free or occupied.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card blur-bg inc_width">
+              <div class="card-body">
+                <i class="fa-solid fa-user fa-2x"></i>
+                <h3>Book a spot in seconds</h3>
+                <p>Quickly book your spot, view past bookings.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card blur-bg inc_width">
+              <div class="card-body">
+                <i class="fa-solid fa-chart-bar fa-2x"></i>
+                <h3>Know Your Stats</h3>
+                <p>Track parking updates at any time.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class=" p-5 mb-5">
+        <div class="container">
+          <h2 class="text-center section-heading">How It Works</h2>
+          <div class="row text-center">
+            <div class="col">
+              <div class="card blur-bg inc_width">
+                <div class="card-body">
+                  <i class="fa-solid fa-user-circle fa-2x"></i>
+                  <h3 class="card-title">Sign Up or Log In</h3>
+                  <p class="card-text">Create your account to get started, it takes only a minute.</p>
+                </div>
+              </div>
+            </div>
+            <div class="col">
+              <div class="card blur-bg inc_width">
+                <div class="card-body">
+                  <i class="fa-solid fa-car fa-2x"></i>
+                  <h3 class="card-title">Reserve a Spot</h3>
+                  <p class="card-text">Choose a lot, book a spot, and you are done. Everything updates in real-time.</p>
+                </div>
+              </div>
+            </div>
+            <div class="col">
+              <div class="card blur-bg inc_width">
+                <div class="card-body">
+                  <i class="fa-solid fa-clock fa-2x"></i>
+                  <h3 class="card-title">Track in Real-Time</h3>
+                  <p class="card-text">Know your booking time.</p>
+                </div>
+              </div>
+            </div>
+            <div class="col">
+              <div class="card blur-bg inc_width">
+                <div class="card-body">
+                  <i class="fa-solid fa-check fa-2x"></i>
+                  <h3 class="card-title">Check Out</h3>
+                  <p class="card-text">Release the spot and make it free for someone else.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer section -->
+    <footer class="bg-dark text-white text-center py-3">
+      <div class="container">
+        <p>&copy; 2025 ParkEase</p>
+      </div>
+    </footer>
+</body>
+</html>

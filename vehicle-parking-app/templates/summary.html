@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ParkEase | Admin Summary</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styling.css') }}">
+</head>
+
+<body class="bg-light">
+  <!-- Navigation -->
+  <nav class="navbar navbar-dark bg-dark">
+    <div class="container-fluid">
+      <a class="navbar-brand d-flex align-items-center" href="/">
+        <img src="/static/images/logo.png" width="70" height="70" class="me-2">
+        <span>PARKEASE</span>
+      </a>
+      <div class="d-flex">
+        <ul class="navbar-nav flex-row">
+          <li class="nav-item me-3">
+            <a class="nav-link text-white" href="/manage_users">Users</a>
+          </li>
+          <li class="nav-item me-3">
+            <a class="nav-link text-white">Summary</a>
+          </li>
+          <li class="nav-item me-3">
+            <a class="nav-link text-white" href="/manage_parking">Parking</a>
+            </li>
+            <li class="nav-item me-3">
+              <a class="nav-link text-white" href="/admin_dashboard">Dashboard</a>
+            </li>
+            <li class="nav-item me-3">
+              <a class="nav-link text-white" href="/logout">Logout</a>
+            </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="container py-5 text-white">
+    <div class="row justify-content-center">
+      <div class="col-lg-8 col-md-10">
+        <h2 class="text-center mb-5">Parking Lot Overview</h2>
+
+        <!-- Parking Usage -->
+        <div class="card mb-4 blur-bg inc_width">
+          <div class="card-header text-black">Parking Usage</div>
+          <div class="card-body text-center">
+            {% if plot_img %}
+              <img src="data:image/png;base64,{{ plot_img }}" class="img-fluid" alt="Parking Usage Chart">
+            {% else %}
+            <p style="text-align:center;">The parking usage chart is not available at the moment.</p>
+            {% endif %}
+          </div>
+        </div>
+
+        <!-- Users per Region -->
+        <div class="card mb-4 blur-bg inc_width">
+          <div class="card-header text-black">Users per Region</div>
+          <div class="card-body text-center">
+            {% if rc_plot %}
+              <img src="data:image/png;base64,{{ rc_plot }}" class="img-fluid" alt="User Region Chart">
+            {% else %}
+              <p>User region chart is currently unavailable.</p>
+            {% endif %}
+          </div>
+        </div>
+
+        <!-- Lot Status -->
+        <div class="card mb-4 blur-bg inc_width">
+          <div class="card-header text-black">Lot Status</div>
+          <div class="card-body text-center">
+            {% if ls_plot %}
+              <img src="data:image/png;base64,{{ ls_plot }}" class="img-fluid" alt="Lot Status Chart">
+            {% else %}
+            <p style="text-align:center;">The lot status chart is not available. Check it back later.</p>
+            {% endif %}
+          </div>
+        </div>
+
+        <!-- Revenue -->
+        <div class="card mb-4 blur-bg inc_width">
+          <div class="card-header text-black">Revenue</div>
+          <div class="card-body text-center">
+            {% if rev_plot %}
+            <img src="data:image/png;base64,{{ rev_plot }}" alt="Revenue Chart" style="width:100%;">
+        {% else %}
+            <div>
+                <p style="text-align:center;">We are unable to show the revenue chart at this time.</p>
+            </div>
+        {% endif %}
+          </div>
+        </div>
+
+        <!-- Occupancy -->
+        <div class="card mb-4 blur-bg inc_width">
+          <div class="card-header text-black">Occupancy</div>
+          <div class="card-body text-center">
+            {% if op_chart %}
+            <img src="data:image/png;base64,{{ op_chart }}" alt="Occupancy Pie Chart" style="width:100%;">
+        {% else %}
+            <div>
+                <p style="text-align:center;">The occupancy chart is not available right now.</p>
+            </div>
+        {% endif %}
+          </div>
+        </div>
+
+        <!-- Parking Lot Details Table -->
+         
+        <div class="card-header text-black">Parking Lot Details</div>
+        <table class="table">
+          <thead class="table-dark">
+            <tr>
+              <th>Lot Name</th>
+              <th>Occupied</th>
+              <th>Free</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for pl, os, fs in usage_info %}
+            <tr>
+              <td>{{ pl }}</td>
+              <td>{{ os }}</td>
+              <td>{{ fs }}</td>
+              <td>{{ os + fs }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-white text-center py-3">
+    &copy; 2025 ParkEase
+  </footer>
+
+</body>
+</html>

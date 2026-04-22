@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Your Parking Summary</title>
+  <!--Loading bootstrap for UI-->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styling.css') }}">
+
+</head>
+
+
+<body class ="d-flex flex-column min-vh-100">
+<!--Header section-->
+<nav class="navbar navbar-dark bg-dark">
+  <div class="container-fluid">
+    <a class="navbar-brand d-flex align-items-center" href="/">
+      <img src="/static/images/logo.png" width="70" height="70" class="me-2">
+      <span>PARKEASE</span>
+    </a>
+    <div class="d-flex">
+      <ul class="navbar-nav flex-row">
+        <li class="nav-item me-3">
+          <a class="nav-link text-white" href="/user_dashboard">Dashboard</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-white" href="/logout">Logout</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!--Summary starts here-->
+<main class="flex-fill container py-5 text-white align-items-center">
+  <h3 class="mb-3">Your Parking Summary</h3>
+
+  <div class="card mb-4 blur-bg inc_width">
+    <div class="card-header text-black">Bookings Chart</div>
+    <div class="card-body text-center">
+      <img src="data:image/png;base64,{{ user_plot }}">
+    </div>
+  </div>
+
+  <div class="card mb-4">
+    <div class="card-header text-black">Parking History</div>
+    <table class="table">
+      <thead class="table-dark">
+        <tr>
+          <th>Lot</th>
+          <th>Active</th>
+          <th>Completed</th>
+          <th>Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for user_lot, user_active_lot, user_completed_lot in user_data %}
+        <tr>
+          <td>{{ user_lot }}</td>
+          <td>{{ user_active_lot }}</td>
+          <td>{{ user_completed_lot }}</td>
+          <td>{{ user_active_lot + user_completed_lot }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-header bg-dark text-white">Booking History</div>
+    {% if user_booking_data %}
+    <table class="table mb-3">
+      <thead class="table-dark">
+        <tr>
+          <th>Date</th>
+          <th>Vehicle</th>
+          <th>Duration</th>
+          <th>Status</th>
+          <th>Cost</th> <!-- Add this line for Cost column -->
+        </tr>
+      </thead>
+      <tbody>
+        {% for ub in user_booking_data %}
+          <tr>
+            <td>
+              {{ ub.start_time.strftime('%Y-%m-%d %H:%M') }}
+            </td>
+            <td>
+              {{ ub.vehicle_number }}
+            </td>
+            <td>
+              {% if ub.status == 'O' %}
+                Ongoing
+              {% else %}
+                {{ ub.end_time - ub.start_time }}
+              {% endif %}
+            </td>
+            <td>
+              {% if ub.status == 'O' %}
+                <span class="badge bg-success">
+                  Active
+                </span>
+              {% else %}
+                <span class="badge bg-secondary">
+                  Released
+                </span>
+              {% endif %}
+            </td>
+            <td>
+              {% if ub.status == 'O' %}
+                -
+              {% else %}
+                ₹{{ "%.2f"|format(ub.parking_cost) }}
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>      
+    </table>
+    {% else %}
+      <p class="text-muted p-3">No booking history available.</p>
+    {% endif %}
+  </div>
+  
+</main>
+
+<!--Footer section-->
+<footer class="bg-dark text-white text-center py-3">
+  <div class="container">
+    &copy; 2025 ParkEase
+  </div>
+</footer>
+
+</body>
+</html>
